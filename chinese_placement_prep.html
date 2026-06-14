@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chinese Placement Prep — Columbia 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a1a;
+    --ink-mid: #4a4a4a;
+    --ink-muted: #888;
+    --ink-faint: #ccc;
+    --surface: #ffffff;
+    --surface-alt: #f7f6f3;
+    --surface-hover: #f0ede8;
+    --red: #c0392b;
+    --red-light: #fdf0ee;
+    --red-border: #e8b8b3;
+    --gold: #b8860b;
+    --gold-light: #fdf8ec;
+    --gold-border: #e8d5a0;
+    --teal: #0f7c6e;
+    --teal-light: #edf7f5;
+    --teal-border: #a8d8d2;
+    --blue: #185fa5;
+    --blue-light: #edf3fb;
+    --blue-border: #b5cff0;
+    --success: #1a7a4a;
+    --success-light: #edf7f2;
+    --danger: #c0392b;
+    --danger-light: #fdf0ee;
+    --border: #e2ddd6;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,.07), 0 4px 16px rgba(0,0,0,.04);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--surface-alt);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR LAYOUT ── */
+  .layout { display: flex; min-height: 100vh; }
+
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .sidebar-brand {
+    padding: 28px 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .sidebar-brand .cn {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: .02em;
+    line-height: 1;
+  }
+  .sidebar-brand .sub {
+    font-size: 11px;
+    color: rgba(255,255,255,.45);
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  .sidebar-exam-card {
+    margin: 16px 14px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .sidebar-exam-card .label { font-size: 10px; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .08em; }
+  .sidebar-exam-card .val { font-size: 15px; font-weight: 600; color: #fff; margin-top: 2px; }
+  .sidebar-exam-card .days { font-size: 26px; font-weight: 700; color: #fff; line-height: 1; margin-top: 4px; }
+  .sidebar-exam-card .days span { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.5); }
+
+  .sidebar-nav { padding: 8px 0; flex: 1; }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,.6);
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all .15s;
+    user-select: none;
+  }
+  .nav-item:hover { color: #fff; background: rgba(255,255,255,.06); }
+  .nav-item.active { color: #fff; background: rgba(255,255,255,.1); border-left-color: #e8a87c; }
+  .nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
+  .nav-section-label {
+    font-size: 10px;
+    color: rgba(255,255,255,.28);
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    padding: 16px 20px 4px;
+  }
+
+  /* ── MAIN ── */
+  .main { flex: 1; min-width: 0; }
+
+  .page { display: none; padding: 36px 40px 60px; max-width: 960px; }
+  .page.active { display: block; }
+
+  .page-header { margin-bottom: 32px; }
+  .page-header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .page-header .sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 5px;
+  }
+
+  /* ── CARDS & UTILS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .card-title { font-size: 13px; font-weight: 600; color: var(--ink-mid); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+  .stat-box .lbl { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .06em; }
+  .stat-box .val { font-size: 24px; font-weight: 600; color: var(--ink); margin-top: 4px; line-height: 1; }
+  .stat-box .val.red { color: var(--red); }
+  .stat-box .val.teal { color: var(--teal); }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 99px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .badge-hsk1 { background: var(--teal-light); color: var(--teal); border: 1px solid var(--teal-border); }
+  .badge-hsk2 { background: var(--blue-light); color: var(--blue); border: 1px solid var(--blue-border); }
+  .badge-hsk3 { background: var(--gold-light); color: var(--gold); border: 1px solid var(--gold-border); }
+  .badge-hsk4 { background: var(--red-light); color: var(--red); border: 1px solid var(--red-border); }
+  .badge-cat { background: var(--surface-alt); color: var(--ink-mid); border: 1px solid var(--border); }
+
+  button, .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .12s, border-color .12s, transform .08s;
+  }
+  button:hover { background: var(--surface-hover); border-color: #bbb; }
+  button:active { transform: scale(.98); }
+  button.primary {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  button.primary:hover { background: #333; }
+  button.danger { color: var(--danger); border-color: var(--red-border); }
+  button.danger:hover { background: var(--danger-light); }
+
+  input[type=text], input[type=search], select, textarea {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    outline: none;
+    transition: border-color .15s;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { border-color: #888; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink-mid);
+  }
+  .tag .remove { cursor: pointer; color: var(--ink-faint); font-size: 15px; line-height: 1; }
+  .tag .remove:hover { color: var(--danger); }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  /* ── STUDY PLAN PAGE ── */
+  .phase-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 0;
+    margin-bottom: 0;
+  }
+  .phase-timeline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 6px;
+  }
+  .phase-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--ink);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .phase-line { width: 2px; flex: 1; background: var(--border); margin-top: 4px; }
+  .phase-content { padding: 0 0 28px 0; }
+  .phase-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); }
+  .phase-title { font-size: 16px; font-weight: 600; color: var(--ink); margin: 3px 0 8px; }
+  .phase-weeks { font-size: 11px; color: var(--ink-muted); margin-bottom: 10px; }
+  .week-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .week-pill {
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink-mid);
+    line-height: 1.4;
+  }
+  .week-pill strong { display: block; font-size: 11px; font-weight: 600; color: var(--ink); }
+
+  .schedule-grid { display: grid; grid-template-columns: 80px 1fr; gap: 0; }
+  .sched-time { font-size: 11px; color: var(--ink-muted); padding: 10px 12px 10px 0; border-right: 2px solid var(--border); text-align: right; }
+  .sched-block {
+    padding: 8px 0 8px 16px;
+    border-bottom: 1px solid var(--surface-alt);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .sched-block:last-child { border-bottom: none; }
+  .sched-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+  .sched-info strong { font-size: 13px; font-weight: 600; display: block; }
+  .sched-info span { font-size: 12px; color: var(--ink-muted); }
+
+  /* ── VOCAB PAGE ── */
+  .cat-selector { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-bottom: 20px; }
+  .cat-card {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all .12s;
+    text-align: left;
+  }
+  .cat-card:hover { border-color: #aaa; background: var(--surface-alt); }
+  .cat-card.active { border: 2px solid var(--ink); background: var(--surface); }
+  .cat-card .cat-n { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .cat-card .cat-c { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+  .word-tags { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; padding: 10px; background: var(--surface-alt); border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 12px; }
+  .word-log { max-height: 340px; overflow-y: auto; }
+  .word-log-row {
+    display: grid;
+    grid-template-columns: 60px 90px 110px 1fr 60px 40px;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 4px;
+    border-bottom: 1px solid var(--surface-alt);
+    font-size: 13px;
+  }
+  .word-log-row:last-child { border-bottom: none; }
+  .word-log-row .cn-col { font-family: 'Noto Serif SC', serif; font-size: 16px; font-weight: 500; }
+
+  /* ── MOCK TEST PAGE ── */
+  .test-setup { }
+  .test-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .test-option-card {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    cursor: pointer;
+    transition: all .12s;
+    background: var(--surface);
+  }
+  .test-option-card:hover { border-color: #aaa; background: var(--surface-alt); }
+  .test-option-card.selected { border-color: var(--ink); background: var(--surface); }
+  .test-option-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .test-option-card p { font-size: 12px; color: var(--ink-muted); }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+  .q-top { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+  .q-section { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-muted); }
+  .q-text {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+  .q-cn { font-family: 'Noto Serif SC', serif; font-size: 28px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .q-pinyin { font-size: 14px; color: var(--ink-muted); margin-bottom: 20px; }
+  .q-instruction { font-size: 13px; color: var(--ink-muted); margin-bottom: 20px; }
+
+  .mc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mc-opt {
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--surface);
+    color: var(--ink);
+    text-align: left;
+    transition: all .12s;
+    line-height: 1.4;
+  }
+  .mc-opt:hover:not(.locked) { border-color: var(--ink); background: var(--surface-alt); }
+  .mc-opt.correct { background: var(--success-light); border-color: var(--success); color: var(--success); }
+  .mc-opt.wrong { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+  .mc-opt.locked { cursor: default; }
+  .mc-opt .opt-cn { font-family: 'Noto Serif SC', serif; font-size: 18px; display: block; }
+  .mc-opt .opt-py { font-size: 11px; color: inherit; opacity: .7; }
+
+  .fill-area input {
+    font-size: 16px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    font-family: 'Noto Serif SC', serif;
+  }
+
+  .feedback-bar {
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 12px;
+    display: none;
+  }
+  .feedback-bar.correct { background: var(--success-light); color: var(--success); }
+  .feedback-bar.wrong { background: var(--danger-light); color: var(--danger); }
+
+  .progress-track { height: 5px; background: var(--border); border-radius: 3px; margin-bottom: 24px; }
+  .progress-fill { height: 5px; background: var(--ink); border-radius: 3px; transition: width .3s ease; }
+
+  .q-nav { display: flex; justify-content: space-between; align-items: center; }
+
+  .result-hero { text-align: center; padding: 40px 20px 32px; }
+  .result-score-ring {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 4px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .result-score-ring.great { border-color: var(--success); color: var(--success); }
+  .result-score-ring.ok { border-color: var(--gold); color: var(--gold); }
+  .result-score-ring.poor { border-color: var(--danger); color: var(--danger); }
+  .result-msg { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+  .result-sub { font-size: 14px; color: var(--ink-muted); }
+
+  .missed-list { display: flex; flex-direction: column; gap: 8px; }
+  .missed-row {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--danger-light);
+    border: 1px solid var(--red-border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+  }
+  .missed-row .m-cn { font-family: 'Noto Serif SC', serif; font-size: 18px; font-weight: 500; color: var(--ink); }
+  .missed-row .m-py { color: var(--ink-muted); font-size: 12px; }
+  .missed-row .m-en { color: var(--ink-mid); }
+
+  .section-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 24px; }
+  .section-tab {
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all .12s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+  }
+  .section-tab:hover { color: var(--ink); background: none; border-color: #ccc; }
+  .section-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; flex-wrap: wrap; }
+    .page { padding: 20px 16px 40px; }
+    .mc-grid { grid-template-columns: 1fr; }
+    .test-options { grid-template-columns: 1fr; }
+    .word-log-row { grid-template-columns: 80px 1fr 50px 30px; }
+  }
+
+  .empty { text-align: center; padding: 32px 20px; color: var(--ink-muted); font-size: 14px; background: var(--surface-alt); border-radius: var(--radius-sm); border: 1px dashed var(--border); }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <div class="cn">汉语备考</div>
+    <div class="sub">Columbia Placement · 2026</div>
+  </div>
+
+  <div class="sidebar-exam-card">
+    <div class="label">Days until exam</div>
+    <div class="days" id="days-count">—</div>
+    <div class="val" style="font-size:12px;color:rgba(255,255,255,.5);margin-top:4px">Sept 3, 2026</div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Overview</div>
+    <div class="nav-item active" onclick="goTo('home')">
+      <span class="icon">⊞</span> Dashboard
+    </div>
+    <div class="nav-section-label">Study</div>
+    <div class="nav-item" onclick="goTo('plan')">
+      <span class="icon">📅</span> Study plan
+    </div>
+    <div class="nav-item" onclick="goTo('schedule')">
+      <span class="icon">🕗</span> Daily schedule
+    </div>
+    <div class="nav-item" onclick="goTo('vocab')">
+      <span class="icon">词</span> Vocabulary log
+    </div>
+    <div class="nav-section-label">Practice</div>
+    <div class="nav-item" onclick="goTo('mock')">
+      <span class="icon">✏</span> Mock test
+    </div>
+    <div class="nav-item" onclick="goTo('results')">
+      <span class="icon">📊</span> My results
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- ── DASHBOARD ── -->
+<section id="page-home" class="page active">
+  <div class="page-header">
+    <h1>Good morning — 加油！</h1>
+    <div class="sub">Columbia Chinese Placement · Test-Out · Sept 3, 2026</div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-box">
+      <div class="lbl">Days left</div>
+      <div class="val red" id="dash-days">—</div>
+    </div>
+    <div class="stat-box">
+      <div class="lbl">Words saved</div>
+      <div class="val teal" id="dash-words">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="lbl">Quizzes taken</div>
+      <div class="val" id="dash-quizzes">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="lbl">Best score</div>
+      <div class="val" id="dash-best">—</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Exam sections at a glance</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
+      <div style="padding:14px;border-radius:var(--radius-sm);background:var(--teal-light);border:1px solid var(--teal-border)">
+        <div style="font-size:22px;font-weight:700;color:var(--teal)">70</div>
+        <div style="font-size:12px;color:var(--teal);font-weight:600">Vocabulary</div>
+        <div style="font-size:11px;color:var(--ink-muted);margin-top:2px">Highest priority</div>
+      </div>
+      <div style="padding:14px;border-radius:var(--radius-sm);background:var(--gold-light);border:1px solid var(--gold-border)">
+        <div style="font-size:22px;font-weight:700;color:var(--gold)">56</div>
+        <div style="font-size:12px;color:var(--gold);font-weight:600">Grammar</div>
+        <div style="font-size:11px;color:var(--ink-muted);margin-top:2px">Structure drills</div>
+      </div>
+      <div style="padding:14px;border-radius:var(--radius-sm);background:var(--blue-light);border:1px solid var(--blue-border)">
+        <div style="font-size:22px;font-weight:700;color:var(--blue)">27</div>
+        <div style="font-size:12px;color:var(--blue);font-weight:600">Listening</div>
+        <div style="font-size:11px;color:var(--ink-muted);margin-top:2px">Train daily</div>
+      </div>
+      <div style="padding:14px;border-radius:var(--radius-sm);background:var(--surface-alt);border:1px solid var(--border)">
+        <div style="font-size:22px;font-weight:700;color:var(--ink)">23</div>
+        <div style="font-size:12px;color:var(--ink-mid);font-weight:600">Reading</div>
+        <div style="font-size:11px;color:var(--ink-muted);margin-top:2px">7 passages</div>
+      </div>
+      <div style="padding:14px;border-radius:var(--radius-sm);background:var(--red-light);border:1px solid var(--red-border)">
+        <div style="font-size:22px;font-weight:700;color:var(--red)">✎</div>
+        <div style="font-size:12px;color:var(--red);font-weight:600">Essay</div>
+        <div style="font-size:11px;color:var(--ink-muted);margin-top:2px">Handwritten</div>
+      </div>
+      <div style="padding:14px;border-radius:var(--radius-sm);background:var(--surface-alt);border:1px solid var(--border)">
+        <div style="font-size:22px;font-weight:700;color:var(--ink)">10'</div>
+        <div style="font-size:12px;color:var(--ink-mid);font-weight:600">Oral interview</div>
+        <div style="font-size:11px;color:var(--ink-muted);margin-top:2px">Sept 4, in person</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Exam logistics</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px">
+      <div style="padding:10px 14px;background:var(--surface-alt);border-radius:var(--radius-sm)">
+        <div style="font-weight:600;margin-bottom:2px">Registration</div>
+        <div style="color:var(--ink-muted)">Aug 16–23 on CourseWorks</div>
+      </div>
+      <div style="padding:10px 14px;background:var(--surface-alt);border-radius:var(--radius-sm)">
+        <div style="font-weight:600;margin-bottom:2px">Written exam</div>
+        <div style="color:var(--ink-muted)">Sept 3 · 9am · Pupin 428</div>
+      </div>
+      <div style="padding:10px 14px;background:var(--surface-alt);border-radius:var(--radius-sm)">
+        <div style="font-weight:600;margin-bottom:2px">Speaking exam</div>
+        <div style="color:var(--ink-muted)">Sept 4 · 9am · Kent Hall</div>
+      </div>
+      <div style="padding:10px 14px;background:var(--surface-alt);border-radius:var(--radius-sm)">
+        <div style="font-weight:600;margin-bottom:2px">Bring</div>
+        <div style="color:var(--ink-muted)">Laptop, student ID, headphones, pen</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="primary" onclick="goTo('mock')">Start mock test →</button>
+    <button onclick="goTo('vocab')">Add today's words</button>
+    <button onclick="goTo('plan')">View study plan</button>
+  </div>
+</section>
+
+<!-- ── STUDY PLAN ── -->
+<section id="page-plan" class="page">
+  <div class="page-header">
+    <h1>12-week study plan</h1>
+    <div class="sub">HSK 1–4 aligned · 8 hours/day · June 14 – Sept 3</div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">Your 7 flashcard categories</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <span class="badge badge-cat">Actions and movement</span>
+      <span class="badge badge-cat">Body and health</span>
+      <span class="badge badge-cat">Connectors and discourse</span>
+      <span class="badge badge-cat">Daily life and home</span>
+      <span class="badge badge-cat">Descriptions and comparison</span>
+      <span class="badge badge-cat">Travel and places</span>
+      <span class="badge badge-cat">Work and school</span>
+    </div>
+  </div>
+
+  <div style="padding:0 0 0 0">
+    <!-- Phase 1 -->
+    <div class="phase-row">
+      <div class="phase-timeline"><div class="phase-dot" style="background:var(--teal)"></div><div class="phase-line"></div></div>
+      <div class="phase-content">
+        <div class="phase-label" style="color:var(--teal)">Phase 1</div>
+        <div class="phase-title">Core foundations</div>
+        <div class="phase-weeks">Weeks 1–4 · June 14 – July 11</div>
+        <div class="week-pills">
+          <div class="week-pill"><strong>Wk 1–2</strong>Vocab: all Year 1 words. Grammar: 是…的, 把, aspect markers 了/过/着. Listening: 20 min/day.</div>
+          <div class="week-pill"><strong>Wk 3–4</strong>HSK 3 word lists. Compound sentences: 虽然…但是, 因为…所以. Listening 45 min. Begin speaking out loud.</div>
+        </div>
+      </div>
+    </div>
+    <!-- Phase 2 -->
+    <div class="phase-row">
+      <div class="phase-timeline"><div class="phase-dot" style="background:var(--blue)"></div><div class="phase-line"></div></div>
+      <div class="phase-content">
+        <div class="phase-label" style="color:var(--blue)">Phase 2</div>
+        <div class="phase-title">Skill building</div>
+        <div class="phase-weeks">Weeks 5–8 · July 12 – Aug 8</div>
+        <div class="week-pills">
+          <div class="week-pill"><strong>Wk 5–6</strong>Reading comprehension begins. HSK 4 vocab. 连…都/也, 不管…都, 只要…就. Listening: 1 hr daily.</div>
+          <div class="week-pill"><strong>Wk 7–8</strong>First full mock exam. Handwritten essays: 300 chars. Speaking partner sessions 45 min. Analyze weak areas.</div>
+        </div>
+      </div>
+    </div>
+    <!-- Phase 3 -->
+    <div class="phase-row">
+      <div class="phase-timeline"><div class="phase-dot" style="background:var(--gold)"></div><div class="phase-line"></div></div>
+      <div class="phase-content">
+        <div class="phase-label" style="color:var(--gold)">Phase 3</div>
+        <div class="phase-title">Exam simulation</div>
+        <div class="phase-weeks">Weeks 9–11 · Aug 9 – Aug 29</div>
+        <div class="week-pills">
+          <div class="week-pill"><strong>Wk 9–10</strong>Full timed section drills. Register CourseWorks Aug 16–23. Install Proctorio. Essays: 400+ chars.</div>
+          <div class="week-pill"><strong>Wk 11</strong>Second full mock. Oral interview simulation daily. Review entire error log. No new material.</div>
+        </div>
+      </div>
+    </div>
+    <!-- Phase 4 -->
+    <div class="phase-row">
+      <div class="phase-timeline"><div class="phase-dot" style="background:var(--red)"></div></div>
+      <div class="phase-content">
+        <div class="phase-label" style="color:var(--red)">Phase 4</div>
+        <div class="phase-title">Final week</div>
+        <div class="phase-weeks">Week 12 · Aug 30 – Sept 2</div>
+        <div class="week-pills">
+          <div class="week-pill"><strong>Mon–Wed</strong>Light review only. Top 50 hard words, 5 grammar patterns. 3–4 hrs max.</div>
+          <div class="week-pill"><strong>Thu–Fri</strong>Rest. Charge laptop, pack bag, confirm room.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DAILY SCHEDULE ── -->
+<section id="page-schedule" class="page">
+  <div class="page-header">
+    <h1>Daily schedule</h1>
+    <div class="sub">8 hours/day · ~672 total hours across 12 weeks</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Morning block — 4 hours</div>
+    <div class="schedule-grid">
+      <div class="sched-time">7:00–8:00</div>
+      <div class="sched-block"><div class="sched-dot" style="background:var(--teal)"></div><div class="sched-info"><strong>Vocabulary — 1 hr</strong><span>Anki/Pleco: 40–50 card review + 20–25 new words. Tones and character recognition. Strict spaced repetition.</span></div></div>
+      <div class="sched-time">8:00–9:30</div>
+      <div class="sched-block"><div class="sched-dot" style="background:var(--gold)"></div><div class="sched-info"><strong>Grammar study + drills — 1.5 hrs</strong><span>One pattern in depth (30 min) then drill 30–40 questions (1 hr). Use Integrated Chinese or Chinese Grammar Wiki.</span></div></div>
+      <div class="sched-time">9:30–9:45</div>
+      <div class="sched-block"><div class="sched-dot" style="background:var(--border)"></div><div class="sched-info"><strong>Break</strong><span>Step away, stretch, no screens.</span></div></div>
+      <div class="sched-time">9:45–11:00</div>
+      <div class="sched-block"><div class="sched-dot" style="background:var(--blue)"></div><div class="sched-info"><strong>Listening — 1.25 hrs</strong><span>45 min active (ChinesePod, HSK audio). 30 min review with transcript — note every missed word.</span></div></div>
+      <div class="sched-time">11:00–12:00</div>
+      <div class="sched-block"><div class="sched-dot" style="background:var(--ink-muted)"></div><div class="sched-info"><strong>Reading comprehension — 1 hr</strong><span>1–2 graded passages. Skim for gist, scan for answers. Target 8 min max per passage.</span></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Afternoon block — 4 hours</div>
+    <div class="schedule-grid">
+      <div class="sched-time">1:00–2:30</div>
+      <div class="sched-block"><div class="sched-dot" style="background:var(--red)"></div><div class="sched-info"><strong>Handwritten essay — 1.5 hrs</strong><span>One full essay by hand. 150 chars (wk 1) → 400+ chars (wk 10). Topics: 家庭, 环境, 教育, 科技, 社会.</span></div></div>
+      <div class="sched-time">2:30–2:45</div>
+      <div class="sched-block"><div class="sched-dot" style="background:var(--border)"></div><div class="sched-info"><strong>Break</strong><span>Walk, eat, rest eyes.</span></div></div>
+      <div class="sched-time">2:45–3:45</div>
+      <div class="sched-block"><div class="sched-dot" style="background:var(--red)"></div><div class="sched-info"><strong>Speaking practice — 1 hr</strong><span>30 min self-narration aloud. 30 min with language partner (Tandem, HelloTalk, iTalki). Simulate 10-min interview.</span></div></div>
+      <div class="sched-time">3:45–4:45</div>
+      <div class="sched-block"><div class="sched-dot" style="background:var(--teal)"></div><div class="sched-info"><strong>Vocab reinforcement + character writing — 1 hr</strong><span>Write each new word 5–10 times by hand. Second Anki pass on hard cards. Stay consistent: pick simplified OR traditional.</span></div></div>
+      <div class="sched-time">4:45–5:00</div>
+      <div class="sched-block"><div class="sched-dot" style="background:var(--ink)"></div><div class="sched-info"><strong>Error log — 15 min</strong><span>Record every mistake from today. This log becomes your week-11 final review material.</span></div></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--gold);background:var(--gold-light)">
+    <div style="font-size:13px;color:var(--gold);font-weight:600;margin-bottom:4px">Sunday rule</div>
+    <div style="font-size:13px;color:var(--ink-mid)">Light day: 3–4 hrs only. Review error log, redo 30 hardest flashcards, one short listening set. Rest is part of the plan — language consolidates during sleep.</div>
+  </div>
+</section>
+
+<!-- ── VOCABULARY LOG ── -->
+<section id="page-vocab" class="page">
+  <div class="page-header">
+    <h1>Vocabulary log</h1>
+    <div class="sub">Add today's words · HSK 1–4 · organized by your 7 flashcard categories</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Select category</div>
+    <div class="cat-selector" id="cat-selector"></div>
+
+    <div class="card-title">Add a word</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto auto auto;gap:8px;align-items:end;margin-bottom:10px" id="add-word-row">
+      <div><label style="font-size:11px;color:var(--ink-muted);display:block;margin-bottom:3px">Chinese</label><input type="text" id="wl-cn" placeholder="e.g. 学习" /></div>
+      <div><label style="font-size:11px;color:var(--ink-muted);display:block;margin-bottom:3px">Pinyin</label><input type="text" id="wl-py" placeholder="e.g. xuéxí" /></div>
+      <div><label style="font-size:11px;color:var(--ink-muted);display:block;margin-bottom:3px">English</label><input type="text" id="wl-en" placeholder="e.g. to study" /></div>
+      <div><label style="font-size:11px;color:var(--ink-muted);display:block;margin-bottom:3px">HSK</label>
+        <select id="wl-hsk" style="width:auto">
+          <option value="1">HSK 1</option>
+          <option value="2">HSK 2</option>
+          <option value="3" selected>HSK 3</option>
+          <option value="4">HSK 4</option>
+        </select>
+      </div>
+      <div style="padding-top:16px"><button class="primary" onclick="addVocabWord()">+ Add</button></div>
+    </div>
+    <div id="wl-error" style="font-size:12px;color:var(--danger);display:none;margin-bottom:8px"></div>
+
+    <div class="card-title">Today's additions <span id="today-badge" style="font-size:11px;font-weight:400;color:var(--ink-muted)"></span></div>
+    <div class="word-tags" id="today-tags"><span style="font-size:12px;color:var(--ink-muted)">No words added yet today</span></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="card-title" style="margin-bottom:0">All words <span id="all-count" style="font-size:11px;font-weight:400;color:var(--ink-muted)"></span></div>
+      <div style="display:flex;gap:8px">
+        <select id="filter-cat" style="font-size:12px;width:auto" onchange="renderWordLog()">
+          <option value="all">All categories</option>
+        </select>
+        <select id="filter-hsk" style="font-size:12px;width:auto" onchange="renderWordLog()">
+          <option value="all">All HSK</option>
+          <option value="1">HSK 1</option>
+          <option value="2">HSK 2</option>
+          <option value="3">HSK 3</option>
+          <option value="4">HSK 4</option>
+        </select>
+        <button class="danger" onclick="clearVocab()">Clear all</button>
+      </div>
+    </div>
+    <div class="word-log" id="word-log-list"></div>
+  </div>
+</section>
+
+<!-- ── MOCK TEST ── -->
+<section id="page-mock" class="page">
+  <div class="page-header">
+    <h1>Mock test</h1>
+    <div class="sub">Pre-loaded HSK 1–4 questions aligned to your 7 flashcard categories</div>
+  </div>
+
+  <!-- SETUP -->
+  <div id="mock-setup">
+    <div class="card">
+      <div class="card-title">Question type</div>
+      <div class="test-options">
+        <div class="test-option-card selected" onclick="selectType('mc')" id="type-mc">
+          <h3>Chinese → English</h3>
+          <p>See a Chinese word, pick the English meaning. Good for recognition.</p>
+        </div>
+        <div class="test-option-card" onclick="selectType('mc-rev')" id="type-mc-rev">
+          <h3>English → Chinese</h3>
+          <p>See the English, pick the Chinese character. Good for recall.</p>
+        </div>
+        <div class="test-option-card" onclick="selectType('fill')" id="type-fill">
+          <h3>Fill in the blank</h3>
+          <p>Complete a sentence using the correct word. Harder.</p>
+        </div>
+        <div class="test-option-card" onclick="selectType('mixed')" id="type-mixed">
+          <h3>Mixed</h3>
+          <p>All question types randomly combined. Closest to exam conditions.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Filter by category &amp; HSK level</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+        <select id="mock-cat" style="font-size:13px;width:auto">
+          <option value="all">All categories</option>
+          <option value="actions">Actions and movement</option>
+          <option value="body">Body and health</option>
+          <option value="connectors">Connectors and discourse</option>
+          <option value="daily">Daily life and home</option>
+          <option value="descriptions">Descriptions and comparison</option>
+          <option value="travel">Travel and places</option>
+          <option value="work">Work and school</option>
+        </select>
+        <select id="mock-hsk" style="font-size:13px;width:auto">
+          <option value="all">All HSK levels</option>
+          <option value="1">HSK 1 only</option>
+          <option value="2">HSK 2 only</option>
+          <option value="3">HSK 3 only</option>
+          <option value="4">HSK 4 only</option>
+        </select>
+        <select id="mock-count" style="font-size:13px;width:auto">
+          <option value="10" selected>10 questions</option>
+          <option value="20">20 questions</option>
+          <option value="30">30 questions</option>
+          <option value="all">All questions</option>
+        </select>
+      </div>
+      <div id="mock-source-note" style="font-size:12px;color:var(--ink-muted);margin-bottom:16px"></div>
+      <button class="primary" onclick="startMock()">Start test →</button>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--blue);background:var(--blue-light)">
+      <div style="font-size:13px;font-weight:600;color:var(--blue);margin-bottom:4px">Pre-loaded question bank</div>
+      <div style="font-size:13px;color:var(--ink-mid)">The test uses a built-in bank of 200+ HSK 1–4 questions covering all 7 of your flashcard categories. If you've also added your own words in the Vocabulary log, those are included too for a fully personalized test.</div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="mock-quiz" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span id="qz-prog-label" style="font-size:13px;color:var(--ink-muted)"></span>
+      <span id="qz-score-label" style="font-size:13px;font-weight:600;color:var(--ink)"></span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="qz-bar" style="width:0%"></div></div>
+    <div id="qz-card"></div>
+    <div id="qz-feedback" class="feedback-bar"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+      <button onclick="goTo('mock');resetMock()" style="color:var(--ink-muted);font-size:12px;border-color:transparent">← Exit</button>
+      <button class="primary" id="qz-next-btn" onclick="nextQuestion()" style="display:none">Next →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="mock-results" style="display:none">
+    <div class="card">
+      <div class="result-hero">
+        <div class="result-score-ring" id="res-ring">—</div>
+        <div class="result-msg" id="res-msg"></div>
+        <div class="result-sub" id="res-sub"></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px">
+        <button class="primary" onclick="startMock()">Retry</button>
+        <button onclick="resetMock()">Change settings</button>
+        <button onclick="goTo('results')">View all results</button>
+      </div>
+      <div id="res-missed-section"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESULTS HISTORY ── -->
+<section id="page-results" class="page">
+  <div class="page-header">
+    <h1>My results</h1>
+    <div class="sub">Quiz history and performance by category</div>
+  </div>
+  <div id="results-content"></div>
+</section>
+
+</main>
+</div>
+
+<script>
+// ── DATA ──
+const CATS = [
+  {id:'actions',   name:'Actions and movement'},
+  {id:'body',      name:'Body and health'},
+  {id:'connectors',name:'Connectors and discourse'},
+  {id:'daily',     name:'Daily life and home'},
+  {id:'descriptions',name:'Descriptions and comparison'},
+  {id:'travel',    name:'Travel and places'},
+  {id:'work',      name:'Work and school'},
+];
+
+// Pre-loaded HSK 1-4 question bank aligned to the 7 flashcard categories
+const BANK = [
+  // ACTIONS AND MOVEMENT
+  {cn:'走',py:'zǒu',en:'to walk',hsk:1,cat:'actions'},
+  {cn:'跑',py:'pǎo',en:'to run',hsk:1,cat:'actions'},
+  {cn:'来',py:'lái',en:'to come',hsk:1,cat:'actions'},
+  {cn:'去',py:'qù',en:'to go',hsk:1,cat:'actions'},
+  {cn:'吃',py:'chī',en:'to eat',hsk:1,cat:'actions'},
+  {cn:'喝',py:'hē',en:'to drink',hsk:1,cat:'actions'},
+  {cn:'看',py:'kàn',en:'to look / watch',hsk:1,cat:'actions'},
+  {cn:'说',py:'shuō',en:'to speak',hsk:1,cat:'actions'},
+  {cn:'听',py:'tīng',en:'to listen',hsk:1,cat:'actions'},
+  {cn:'写',py:'xiě',en:'to write',hsk:1,cat:'actions'},
+  {cn:'读',py:'dú',en:'to read (aloud)',hsk:2,cat:'actions'},
+  {cn:'坐',py:'zuò',en:'to sit',hsk:1,cat:'actions'},
+  {cn:'站',py:'zhàn',en:'to stand',hsk:2,cat:'actions'},
+  {cn:'游泳',py:'yóuyǒng',en:'to swim',hsk:2,cat:'actions'},
+  {cn:'唱歌',py:'chànggē',en:'to sing',hsk:2,cat:'actions'},
+  {cn:'跳舞',py:'tiàowǔ',en:'to dance',hsk:2,cat:'actions'},
+  {cn:'开车',py:'kāichē',en:'to drive a car',hsk:2,cat:'actions'},
+  {cn:'打电话',py:'dǎ diànhuà',en:'to make a phone call',hsk:2,cat:'actions'},
+  {cn:'搬',py:'bān',en:'to move (objects)',hsk:3,cat:'actions'},
+  {cn:'推',py:'tuī',en:'to push',hsk:3,cat:'actions'},
+  {cn:'拉',py:'lā',en:'to pull',hsk:3,cat:'actions'},
+  {cn:'扔',py:'rēng',en:'to throw',hsk:3,cat:'actions'},
+  {cn:'举',py:'jǔ',en:'to lift / raise',hsk:4,cat:'actions'},
+  {cn:'抓',py:'zhuā',en:'to grab / catch',hsk:4,cat:'actions'},
+  {cn:'跳',py:'tiào',en:'to jump',hsk:3,cat:'actions'},
+  {cn:'爬',py:'pá',en:'to climb / crawl',hsk:3,cat:'actions'},
+  {cn:'飞',py:'fēi',en:'to fly',hsk:3,cat:'actions'},
+  {cn:'出发',py:'chūfā',en:'to set off / depart',hsk:4,cat:'actions'},
+  {cn:'到达',py:'dàodá',en:'to arrive',hsk:4,cat:'actions'},
+  {cn:'离开',py:'líkāi',en:'to leave',hsk:3,cat:'actions'},
+
+  // BODY AND HEALTH
+  {cn:'头',py:'tóu',en:'head',hsk:1,cat:'body'},
+  {cn:'手',py:'shǒu',en:'hand',hsk:1,cat:'body'},
+  {cn:'眼睛',py:'yǎnjing',en:'eyes',hsk:2,cat:'body'},
+  {cn:'耳朵',py:'ěrduo',en:'ear',hsk:2,cat:'body'},
+  {cn:'鼻子',py:'bízi',en:'nose',hsk:2,cat:'body'},
+  {cn:'嘴',py:'zuǐ',en:'mouth',hsk:2,cat:'body'},
+  {cn:'脸',py:'liǎn',en:'face',hsk:2,cat:'body'},
+  {cn:'脚',py:'jiǎo',en:'foot',hsk:2,cat:'body'},
+  {cn:'腿',py:'tuǐ',en:'leg',hsk:3,cat:'body'},
+  {cn:'肚子',py:'dùzi',en:'stomach / belly',hsk:3,cat:'body'},
+  {cn:'背',py:'bèi',en:'back (of body)',hsk:3,cat:'body'},
+  {cn:'心脏',py:'xīnzàng',en:'heart',hsk:4,cat:'body'},
+  {cn:'肺',py:'fèi',en:'lung',hsk:4,cat:'body'},
+  {cn:'生病',py:'shēngbìng',en:'to get sick',hsk:2,cat:'body'},
+  {cn:'感冒',py:'gǎnmào',en:'to have a cold',hsk:2,cat:'body'},
+  {cn:'发烧',py:'fāshāo',en:'to have a fever',hsk:2,cat:'body'},
+  {cn:'头疼',py:'tóuténg',en:'headache',hsk:3,cat:'body'},
+  {cn:'医院',py:'yīyuàn',en:'hospital',hsk:1,cat:'body'},
+  {cn:'医生',py:'yīshēng',en:'doctor',hsk:1,cat:'body'},
+  {cn:'护士',py:'hùshi',en:'nurse',hsk:2,cat:'body'},
+  {cn:'药',py:'yào',en:'medicine',hsk:2,cat:'body'},
+  {cn:'健康',py:'jiànkāng',en:'health / healthy',hsk:3,cat:'body'},
+  {cn:'锻炼',py:'duànliàn',en:'to exercise',hsk:3,cat:'body'},
+  {cn:'手术',py:'shǒushù',en:'surgery / operation',hsk:4,cat:'body'},
+  {cn:'症状',py:'zhèngzhuàng',en:'symptom',hsk:4,cat:'body'},
+
+  // CONNECTORS AND DISCOURSE
+  {cn:'和',py:'hé',en:'and',hsk:1,cat:'connectors'},
+  {cn:'但是',py:'dànshì',en:'but / however',hsk:2,cat:'connectors'},
+  {cn:'因为',py:'yīnwèi',en:'because',hsk:2,cat:'connectors'},
+  {cn:'所以',py:'suǒyǐ',en:'therefore / so',hsk:2,cat:'connectors'},
+  {cn:'虽然',py:'suīrán',en:'although',hsk:3,cat:'connectors'},
+  {cn:'如果',py:'rúguǒ',en:'if',hsk:3,cat:'connectors'},
+  {cn:'不但',py:'bùdàn',en:'not only',hsk:3,cat:'connectors'},
+  {cn:'而且',py:'érqiě',en:'moreover / and also',hsk:3,cat:'connectors'},
+  {cn:'不管',py:'bùguǎn',en:'no matter',hsk:4,cat:'connectors'},
+  {cn:'只要',py:'zhǐyào',en:'as long as',hsk:4,cat:'connectors'},
+  {cn:'不仅',py:'bùjǐn',en:'not only',hsk:4,cat:'connectors'},
+  {cn:'然而',py:'rán\'ér',en:'however / yet',hsk:4,cat:'connectors'},
+  {cn:'于是',py:'yúshì',en:'as a result / thereupon',hsk:4,cat:'connectors'},
+  {cn:'一方面',py:'yī fāngmiàn',en:'on one hand',hsk:4,cat:'connectors'},
+  {cn:'另一方面',py:'lìng yī fāngmiàn',en:'on the other hand',hsk:4,cat:'connectors'},
+  {cn:'总之',py:'zǒngzhī',en:'in short / in summary',hsk:4,cat:'connectors'},
+  {cn:'相反',py:'xiāngfǎn',en:'on the contrary',hsk:4,cat:'connectors'},
+  {cn:'即使',py:'jíshǐ',en:'even if',hsk:4,cat:'connectors'},
+  {cn:'以便',py:'yǐbiàn',en:'so as to / in order to',hsk:4,cat:'connectors'},
+  {cn:'既然',py:'jìrán',en:'since / now that',hsk:4,cat:'connectors'},
+
+  // DAILY LIFE AND HOME
+  {cn:'家',py:'jiā',en:'home / family',hsk:1,cat:'daily'},
+  {cn:'房间',py:'fángjiān',en:'room',hsk:1,cat:'daily'},
+  {cn:'桌子',py:'zhuōzi',en:'table',hsk:1,cat:'daily'},
+  {cn:'椅子',py:'yǐzi',en:'chair',hsk:1,cat:'daily'},
+  {cn:'床',py:'chuáng',en:'bed',hsk:1,cat:'daily'},
+  {cn:'冰箱',py:'bīngxiāng',en:'refrigerator',hsk:2,cat:'daily'},
+  {cn:'电视',py:'diànshì',en:'television',hsk:1,cat:'daily'},
+  {cn:'手机',py:'shǒujī',en:'mobile phone',hsk:2,cat:'daily'},
+  {cn:'电脑',py:'diànnǎo',en:'computer',hsk:2,cat:'daily'},
+  {cn:'洗澡',py:'xǐzǎo',en:'to take a bath/shower',hsk:2,cat:'daily'},
+  {cn:'睡觉',py:'shuìjiào',en:'to sleep',hsk:1,cat:'daily'},
+  {cn:'起床',py:'qǐchuáng',en:'to get up',hsk:2,cat:'daily'},
+  {cn:'做饭',py:'zuòfàn',en:'to cook',hsk:2,cat:'daily'},
+  {cn:'打扫',py:'dǎsǎo',en:'to clean / sweep',hsk:3,cat:'daily'},
+  {cn:'洗衣服',py:'xǐ yīfu',en:'to wash clothes',hsk:2,cat:'daily'},
+  {cn:'厨房',py:'chúfáng',en:'kitchen',hsk:3,cat:'daily'},
+  {cn:'客厅',py:'kètīng',en:'living room',hsk:3,cat:'daily'},
+  {cn:'卫生间',py:'wèishēngjiān',en:'bathroom / restroom',hsk:3,cat:'daily'},
+  {cn:'邻居',py:'línjū',en:'neighbor',hsk:3,cat:'daily'},
+  {cn:'房租',py:'fángzū',en:'rent',hsk:4,cat:'daily'},
+  {cn:'装修',py:'zhuāngxiū',en:'to renovate / decorate',hsk:4,cat:'daily'},
+
+  // DESCRIPTIONS AND COMPARISON
+  {cn:'大',py:'dà',en:'big / large',hsk:1,cat:'descriptions'},
+  {cn:'小',py:'xiǎo',en:'small / little',hsk:1,cat:'descriptions'},
+  {cn:'多',py:'duō',en:'many / much',hsk:1,cat:'descriptions'},
+  {cn:'少',py:'shǎo',en:'few / little',hsk:2,cat:'descriptions'},
+  {cn:'好',py:'hǎo',en:'good',hsk:1,cat:'descriptions'},
+  {cn:'坏',py:'huài',en:'bad',hsk:2,cat:'descriptions'},
+  {cn:'快',py:'kuài',en:'fast / quick',hsk:2,cat:'descriptions'},
+  {cn:'慢',py:'màn',en:'slow',hsk:2,cat:'descriptions'},
+  {cn:'高',py:'gāo',en:'tall / high',hsk:2,cat:'descriptions'},
+  {cn:'矮',py:'ǎi',en:'short (height)',hsk:3,cat:'descriptions'},
+  {cn:'胖',py:'pàng',en:'fat / chubby',hsk:3,cat:'descriptions'},
+  {cn:'瘦',py:'shòu',en:'thin / slim',hsk:3,cat:'descriptions'},
+  {cn:'聪明',py:'cōngmíng',en:'clever / smart',hsk:3,cat:'descriptions'},
+  {cn:'认真',py:'rènzhēn',en:'serious / conscientious',hsk:3,cat:'descriptions'},
+  {cn:'麻烦',py:'máfan',en:'troublesome / hassle',hsk:3,cat:'descriptions'},
+  {cn:'简单',py:'jiǎndān',en:'simple / easy',hsk:3,cat:'descriptions'},
+  {cn:'复杂',py:'fùzá',en:'complex / complicated',hsk:4,cat:'descriptions'},
+  {cn:'普通',py:'pǔtōng',en:'ordinary / common',hsk:4,cat:'descriptions'},
+  {cn:'特别',py:'tèbié',en:'especially / special',hsk:3,cat:'descriptions'},
+  {cn:'一样',py:'yīyàng',en:'same / alike',hsk:3,cat:'descriptions'},
+  {cn:'不同',py:'bùtóng',en:'different',hsk:3,cat:'descriptions'},
+  {cn:'比较',py:'bǐjiào',en:'to compare / relatively',hsk:3,cat:'descriptions'},
+  {cn:'反而',py:'fǎn\'ér',en:'on the contrary / instead',hsk:4,cat:'descriptions'},
+  {cn:'严格',py:'yángé',en:'strict / rigorous',hsk:4,cat:'descriptions'},
+  {cn:'温柔',py:'wēnróu',en:'gentle / tender',hsk:4,cat:'descriptions'},
+
+  // TRAVEL AND PLACES
+  {cn:'飞机',py:'fēijī',en:'airplane',hsk:1,cat:'travel'},
+  {cn:'火车',py:'huǒchē',en:'train',hsk:1,cat:'travel'},
+  {cn:'汽车',py:'qìchē',en:'car / automobile',hsk:2,cat:'travel'},
+  {cn:'地铁',py:'dìtiě',en:'subway / metro',hsk:2,cat:'travel'},
+  {cn:'公共汽车',py:'gōnggòng qìchē',en:'bus',hsk:2,cat:'travel'},
+  {cn:'出租车',py:'chūzūchē',en:'taxi',hsk:2,cat:'travel'},
+  {cn:'机场',py:'jīchǎng',en:'airport',hsk:2,cat:'travel'},
+  {cn:'火车站',py:'huǒchēzhàn',en:'train station',hsk:2,cat:'travel'},
+  {cn:'地图',py:'dìtú',en:'map',hsk:2,cat:'travel'},
+  {cn:'护照',py:'hùzhào',en:'passport',hsk:3,cat:'travel'},
+  {cn:'签证',py:'qiānzhèng',en:'visa',hsk:4,cat:'travel'},
+  {cn:'订票',py:'dìng piào',en:'to book a ticket',hsk:3,cat:'travel'},
+  {cn:'行李',py:'xíngli',en:'luggage / baggage',hsk:3,cat:'travel'},
+  {cn:'旅游',py:'lǚyóu',en:'to travel / tourism',hsk:3,cat:'travel'},
+  {cn:'宾馆',py:'bīnguǎn',en:'hotel',hsk:2,cat:'travel'},
+  {cn:'景色',py:'jǐngsè',en:'scenery / landscape',hsk:4,cat:'travel'},
+  {cn:'文化',py:'wénhuà',en:'culture',hsk:3,cat:'travel'},
+  {cn:'海关',py:'hǎiguān',en:'customs (border)',hsk:4,cat:'travel'},
+  {cn:'方向',py:'fāngxiàng',en:'direction',hsk:3,cat:'travel'},
+  {cn:'迷路',py:'mílù',en:'to get lost',hsk:3,cat:'travel'},
+  {cn:'附近',py:'fùjìn',en:'nearby / in the vicinity',hsk:3,cat:'travel'},
+  {cn:'距离',py:'jùlí',en:'distance',hsk:4,cat:'travel'},
+
+  // WORK AND SCHOOL
+  {cn:'学校',py:'xuéxiào',en:'school',hsk:1,cat:'work'},
+  {cn:'老师',py:'lǎoshī',en:'teacher',hsk:1,cat:'work'},
+  {cn:'学生',py:'xuésheng',en:'student',hsk:1,cat:'work'},
+  {cn:'作业',py:'zuòyè',en:'homework',hsk:2,cat:'work'},
+  {cn:'考试',py:'kǎoshì',en:'exam / test',hsk:2,cat:'work'},
+  {cn:'成绩',py:'chéngjì',en:'grade / result',hsk:3,cat:'work'},
+  {cn:'图书馆',py:'túshūguǎn',en:'library',hsk:2,cat:'work'},
+  {cn:'教室',py:'jiàoshì',en:'classroom',hsk:2,cat:'work'},
+  {cn:'上课',py:'shàngkè',en:'to attend class',hsk:2,cat:'work'},
+  {cn:'下课',py:'xiàkè',en:'class is over',hsk:2,cat:'work'},
+  {cn:'复习',py:'fùxí',en:'to review / revise',hsk:3,cat:'work'},
+  {cn:'预习',py:'yùxí',en:'to preview / prepare a lesson',hsk:3,cat:'work'},
+  {cn:'毕业',py:'bìyè',en:'to graduate',hsk:3,cat:'work'},
+  {cn:'工作',py:'gōngzuò',en:'work / job',hsk:1,cat:'work'},
+  {cn:'公司',py:'gōngsī',en:'company',hsk:2,cat:'work'},
+  {cn:'同事',py:'tóngshì',en:'colleague',hsk:3,cat:'work'},
+  {cn:'会议',py:'huìyì',en:'meeting / conference',hsk:3,cat:'work'},
+  {cn:'合同',py:'hétong',en:'contract',hsk:4,cat:'work'},
+  {cn:'薪水',py:'xīnshuǐ',en:'salary',hsk:4,cat:'work'},
+  {cn:'申请',py:'shēnqǐng',en:'to apply',hsk:4,cat:'work'},
+  {cn:'简历',py:'jiǎnlì',en:'resume / CV',hsk:4,cat:'work'},
+  {cn:'面试',py:'miànshì',en:'interview (job)',hsk:4,cat:'work'},
+  {cn:'经验',py:'jīngyàn',en:'experience',hsk:4,cat:'work'},
+  {cn:'能力',py:'nénglì',en:'ability / capability',hsk:4,cat:'work'},
+  {cn:'责任',py:'zérèn',en:'responsibility',hsk:4,cat:'work'},
+];
+
+// Fill-in-the-blank sentences using HSK 1-4 grammar patterns
+const FILL_SENTENCES = [
+  {sentence:'她______很累，但是还在努力学习。',blank:'虽然',options:['虽然','因为','只要','不管'],hsk:3,cat:'connectors',hint:'She is very tired, but is still studying hard.'},
+  {sentence:'______你努力，就能成功。',blank:'只要',options:['只要','因为','虽然','不但'],hsk:4,cat:'connectors',hint:'As long as you work hard, you will succeed.'},
+  {sentence:'我______会说中文，______会写汉字。',blank:'不但…而且',options:['不但…而且','因为…所以','虽然…但是','如果…就'],hsk:3,cat:'connectors',hint:'I not only can speak Chinese, but can also write characters.'},
+  {sentence:'天气______冷，他______穿了厚衣服。',blank:'很…所以',options:['很…所以','虽然…但是','因为…所以','只要…就'],hsk:2,cat:'connectors',hint:'Because the weather is very cold, he wore thick clothes.'},
+  {sentence:'她的成绩比我______。',blank:'好',options:['好','多','大','高'],hsk:1,cat:'descriptions',hint:'Her grades are better than mine.'},
+  {sentence:'这道题太______了，我不会做。',blank:'复杂',options:['复杂','简单','麻烦','普通'],hsk:4,cat:'descriptions',hint:'This question is too complicated, I cannot do it.'},
+  {sentence:'他______每天锻炼，所以身体很健康。',blank:'坚持',options:['坚持','开始','放弃','停止'],hsk:4,cat:'actions',hint:'He persists in exercising every day, so he is very healthy.'},
+  {sentence:'飞机______北京，请系好安全带。',blank:'即将到达',options:['即将到达','已经离开','正在出发','刚刚起飞'],hsk:4,cat:'travel',hint:'The plane is about to arrive in Beijing, please fasten your seatbelt.'},
+  {sentence:'我______头疼，需要去看医生。',blank:'有点',options:['有点','非常','特别','一点'],hsk:2,cat:'body',hint:'I have a slight headache and need to see a doctor.'},
+  {sentence:'他在这家公司已经工作了三年，______很丰富。',blank:'经验',options:['经验','能力','责任','知识'],hsk:4,cat:'work',hint:'He has worked at this company for three years, so his experience is extensive.'},
+];
+
+// ── STATE ──
+const VOCAB_KEY = 'cpc_vocab_v1';
+const RESULTS_KEY = 'cpc_results_v1';
+let vocab = [];
+let quizResults = [];
+let selectedCat = null;
+let mockType = 'mc';
+let quizPool = [];
+let quizIdx = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let missedItems = [];
+
+function loadState() {
+  try { vocab = JSON.parse(localStorage.getItem(VOCAB_KEY)) || []; } catch(e) { vocab = []; }
+  try { quizResults = JSON.parse(localStorage.getItem(RESULTS_KEY)) || []; } catch(e) { quizResults = []; }
+}
+function saveVocab() { try { localStorage.setItem(VOCAB_KEY, JSON.stringify(vocab)); } catch(e) {} }
+function saveResults() { try { localStorage.setItem(RESULTS_KEY, JSON.stringify(quizResults)); } catch(e) {} }
+
+// ── NAVIGATION ──
+function goTo(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+id+"'")) n.classList.add('active');
+  });
+  if (id === 'home') updateDashboard();
+  if (id === 'vocab') renderVocabPage();
+  if (id === 'results') renderResultsPage();
+  if (id === 'mock') { resetMock(); updateMockSourceNote(); }
+}
+
+// ── COUNTDOWN ──
+function updateCountdown() {
+  const exam = new Date('2026-09-03T09:00:00');
+  const now = new Date();
+  const diff = Math.ceil((exam - now) / (1000*60*60*24));
+  const d = diff > 0 ? diff : 0;
+  document.getElementById('days-count').innerHTML = d + '<span style="font-size:14px;font-weight:400"> days</span>';
+  const dEl = document.getElementById('dash-days');
+  if (dEl) dEl.textContent = d;
+}
+
+// ── DASHBOARD ──
+function updateDashboard() {
+  updateCountdown();
+  document.getElementById('dash-words').textContent = vocab.length;
+  document.getElementById('dash-quizzes').textContent = quizResults.length;
+  if (quizResults.length > 0) {
+    const best = Math.max(...quizResults.map(r => r.pct));
+    document.getElementById('dash-best').textContent = best + '%';
+  }
+}
+
+// ── VOCAB PAGE ──
+function renderVocabPage() {
+  renderCatSelector();
+  renderTodayTags();
+  renderWordLog();
+  updateFilterDropdowns();
+}
+
+function renderCatSelector() {
+  const el = document.getElementById('cat-selector');
+  el.innerHTML = CATS.map(c => {
+    const cnt = vocab.filter(w => w.cat === c.id).length;
+    return `<div class="cat-card${selectedCat===c.id?' active':''}" onclick="selectVocabCat('${c.id}')">
+      <div class="cat-n">${c.name}</div>
+      <div class="cat-c">${cnt} word${cnt!==1?'s':''}</div>
+    </div>`;
+  }).join('');
+}
+
+function selectVocabCat(id) {
+  selectedCat = id;
+  renderCatSelector();
+}
+
+function addVocabWord() {
+  const cn = document.getElementById('wl-cn').value.trim();
+  const py = document.getElementById('wl-py').value.trim();
+  const en = document.getElementById('wl-en').value.trim();
+  const hsk = document.getElementById('wl-hsk').value;
+  const err = document.getElementById('wl-error');
+
+  if (!selectedCat) { err.textContent = 'Select a category above first.'; err.style.display='block'; return; }
+  if (!cn) { err.textContent = 'Enter the Chinese character.'; err.style.display='block'; return; }
+  if (!en) { err.textContent = 'Enter the English meaning.'; err.style.display='block'; return; }
+  if (vocab.find(w => w.cn===cn)) { err.textContent = `"${cn}" is already saved.`; err.style.display='block'; return; }
+  err.style.display='none';
+
+  const today = new Date().toISOString().slice(0,10);
+  vocab.push({cn, py, en, hsk:parseInt(hsk), cat:selectedCat, date:today, id:Date.now()});
+  saveVocab();
+  document.getElementById('wl-cn').value='';
+  document.getElementById('wl-py').value='';
+  document.getElementById('wl-en').value='';
+  renderTodayTags();
+  renderCatSelector();
+  renderWordLog();
+  updateFilterDropdowns();
+  updateMockSourceNote();
+}
+
+function renderTodayTags() {
+  const today = new Date().toISOString().slice(0,10);
+  const tw = vocab.filter(w => w.date===today);
+  document.getElementById('today-badge').textContent = `(${tw.length} today)`;
+  const el = document.getElementById('today-tags');
+  if (tw.length===0) { el.innerHTML='<span style="font-size:12px;color:var(--ink-muted)">No words added yet today</span>'; return; }
+  el.innerHTML = tw.map(w => `<span class="tag">
+    <span class="badge badge-hsk${w.hsk}">HSK${w.hsk}</span>
+    <span style="font-family:\'Noto Serif SC\',serif;font-size:15px">${w.cn}</span>
+    ${w.py?`<span style="font-size:11px;color:var(--ink-muted)">${w.py}</span>`:''}
+    <span style="color:var(--ink-muted)">—</span> ${w.en}
+    <span class="remove" onclick="removeVocab(${w.id})">&times;</span>
+  </span>`).join('');
+}
+
+function removeVocab(id) {
+  vocab = vocab.filter(w => w.id!==id);
+  saveVocab();
+  renderTodayTags();
+  renderCatSelector();
+  renderWordLog();
+  updateFilterDropdowns();
+}
+
+function clearVocab() {
+  if (!confirm('Clear all saved words? This cannot be undone.')) return;
+  vocab=[];
+  saveVocab();
+  renderVocabPage();
+}
+
+function renderWordLog() {
+  const catF = document.getElementById('filter-cat')?.value||'all';
+  const hskF = document.getElementById('filter-hsk')?.value||'all';
+  let filtered = vocab.filter(w=>(catF==='all'||w.cat===catF)&&(hskF==='all'||w.hsk==hskF)).slice().reverse();
+  document.getElementById('all-count').textContent = `(${filtered.length} shown)`;
+  const el = document.getElementById('word-log-list');
+  if (filtered.length===0) { el.innerHTML='<div class="empty">No words yet — add some above.</div>'; return; }
+  el.innerHTML = filtered.map(w=>{
+    const cat = CATS.find(c=>c.id===w.cat)?.name||w.cat;
+    return `<div class="word-log-row">
+      <span style="font-size:11px;color:var(--ink-muted)">${w.date||''}</span>
+      <span class="cn-col">${w.cn}</span>
+      <span style="font-size:12px;color:var(--ink-muted)">${w.py||''}</span>
+      <span style="font-size:13px">${w.en}</span>
+      <span class="badge badge-hsk${w.hsk}">HSK${w.hsk}</span>
+      <span style="font-size:11px;color:var(--ink-muted)">${cat.split(' ')[0]}</span>
+      <span style="cursor:pointer;color:var(--ink-faint);font-size:16px" onclick="removeVocab(${w.id})">&times;</span>
+    </div>`;
+  }).join('');
+}
+
+function updateFilterDropdowns() {
+  const cats = [...new Set(vocab.map(w=>w.cat))];
+  const catSel = document.getElementById('filter-cat');
+  if (catSel) {
+    catSel.innerHTML = '<option value="all">All categories</option>' +
+      CATS.filter(c=>cats.includes(c.id)).map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  }
+}
+
+// ── MOCK TEST ──
+function selectType(t) {
+  mockType = t;
+  document.querySelectorAll('.test-option-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('type-'+t).classList.add('selected');
+}
+
+function updateMockSourceNote() {
+  const el = document.getElementById('mock-source-note');
+  if (!el) return;
+  const myCount = vocab.length;
+  const bankCount = BANK.length;
+  el.textContent = `Using ${bankCount} pre-loaded questions${myCount>0?` + ${myCount} of your own words`:''}. ${myCount>0?'Your vocabulary is mixed in automatically.':'Add your own words in the Vocabulary log to personalize the test.'}`;
+}
+
+function buildPool() {
+  const cat = document.getElementById('mock-cat').value;
+  const hsk = document.getElementById('mock-hsk').value;
+  const countVal = document.getElementById('mock-count').value;
+
+  let pool = [...BANK];
+  if (vocab.length > 0) pool = [...pool, ...vocab.map(w=>({...w, fromUser:true}))];
+
+  // deduplicate by cn
+  const seen = new Set();
+  pool = pool.filter(w => { if(seen.has(w.cn)) return false; seen.add(w.cn); return true; });
+
+  if (cat!=='all') pool = pool.filter(w=>w.cat===cat);
+  if (hsk!=='all') pool = pool.filter(w=>w.hsk==parseInt(hsk));
+
+  pool = pool.sort(()=>Math.random()-.5);
+  const count = countVal==='all' ? pool.length : Math.min(parseInt(countVal), pool.length);
+  return pool.slice(0, count);
+}
+
+function buildFillPool() {
+  const cat = document.getElementById('mock-cat').value;
+  const hsk = document.getElementById('mock-hsk').value;
+  let pool = [...FILL_SENTENCES];
+  if (cat!=='all') pool = pool.filter(s=>s.cat===cat);
+  if (hsk!=='all') pool = pool.filter(s=>s.hsk==parseInt(hsk));
+  return pool.sort(()=>Math.random()-.5);
+}
+
+function startMock() {
+  quizIdx=0; quizScore=0; quizAnswered=false; missedItems=[];
+  document.getElementById('mock-setup').style.display='none';
+  document.getElementById('mock-results').style.display='none';
+  document.getElementById('mock-quiz').style.display='block';
+
+  if (mockType==='fill') {
+    quizPool = buildFillPool();
+    if (quizPool.length===0) { alert('Not enough fill-in-the-blank questions for this filter. Try "All categories".'); resetMock(); return; }
+  } else {
+    quizPool = buildPool();
+    if (quizPool.length < 4) { alert('Not enough words for this filter (need at least 4). Try "All categories" or add more words.'); resetMock(); return; }
+  }
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if (quizIdx >= quizPool.length) { showResults(); return; }
+  quizAnswered = false;
+  const item = quizPool[quizIdx];
+  const pct = Math.round((quizIdx/quizPool.length)*100);
+  document.getElementById('qz-prog-label').textContent = `${quizIdx+1} / ${quizPool.length}`;
+  document.getElementById('qz-score-label').textContent = `Score: ${quizScore}/${quizIdx}`;
+  document.getElementById('qz-bar').style.width = pct+'%';
+  document.getElementById('qz-feedback').style.display='none';
+  document.getElementById('qz-next-btn').style.display='none';
+
+  const catName = CATS.find(c=>c.id===item.cat)?.name||item.cat;
+  let typeToUse = mockType;
+  if (mockType==='mixed') {
+    const types = ['mc','mc-rev','fill'];
+    typeToUse = types[Math.floor(Math.random()*3)];
+    if (typeToUse==='fill') {
+      const fills = buildFillPool();
+      if (fills.length===0) typeToUse='mc';
+    }
+  }
+
+  if (typeToUse==='fill') {
+    // pick a fill sentence
+    const fillPool = buildFillPool();
+    const fq = fillPool[quizIdx % fillPool.length];
+    renderFillQuestion(fq, catName);
+  } else {
+    renderMCQuestion(item, catName, typeToUse==='mc-rev');
+  }
+}
+
+function renderMCQuestion(item, catName, reversed) {
+  const allPool = [...BANK, ...vocab];
+  const distractors = allPool.filter(w=>w.cn!==item.cn&&w.cat===item.cat).sort(()=>Math.random()-.5).slice(0,3);
+  const extras = allPool.filter(w=>w.cn!==item.cn&&!distractors.find(d=>d.cn===w.cn)).sort(()=>Math.random()-.5);
+  const opts = [...distractors.slice(0,3), ...extras].slice(0,3);
+  const options = [...opts, item].sort(()=>Math.random()-.5);
+
+  const q = reversed
+    ? `<div class="q-text">${item.en}</div><div class="q-instruction">Which Chinese word means this?</div>`
+    : `<div class="q-cn">${item.cn}</div><div class="q-pinyin">${item.py||''}</div><div class="q-instruction">What does this word mean in English?</div>`;
+
+  document.getElementById('qz-card').innerHTML = `
+    <div class="q-card">
+      <div class="q-top">
+        <span class="q-section">${catName}</span>
+        <span class="badge badge-hsk${item.hsk}">HSK${item.hsk}</span>
+        <span class="badge" style="background:var(--surface-alt);color:var(--ink-muted)">${reversed?'English → Chinese':'Chinese → English'}</span>
+        ${item.fromUser?'<span class="badge" style="background:var(--teal-light);color:var(--teal)">Your word</span>':''}
+      </div>
+      ${q}
+      <div class="mc-grid">
+        ${options.map((o,i)=>{
+          const label = reversed
+            ? `<span class="opt-cn">${o.cn}</span>${o.py?`<span class="opt-py">${o.py}</span>`:''}`
+            : o.en;
+          return `<button class="mc-opt" id="opt-${i}" onclick="checkMC(${i},'${o.cn.replace(/'/g,"\\'")}','${item.cn.replace(/'/g,"\\'")}')">${label}</button>`;
+        }).join('')}
+      </div>
+    </div>`;
+
+  // store options mapping for feedback
+  window._currentOptions = options;
+  window._currentItem = item;
+}
+
+function renderFillQuestion(fq, catName) {
+  document.getElementById('qz-card').innerHTML = `
+    <div class="q-card">
+      <div class="q-top">
+        <span class="q-section">${catName}</span>
+        <span class="badge badge-hsk${fq.hsk}">HSK${fq.hsk}</span>
+        <span class="badge" style="background:var(--surface-alt);color:var(--ink-muted)">Fill in the blank</span>
+      </div>
+      <div class="q-text" style="font-family:\'Noto Serif SC\',serif;font-size:22px;line-height:1.8;margin-bottom:8px">${fq.sentence}</div>
+      <div style="font-size:13px;color:var(--ink-muted);margin-bottom:16px">Hint: ${fq.hint}</div>
+      <div class="mc-grid">
+        ${fq.options.map((o,i)=>`<button class="mc-opt" id="opt-${i}" onclick="checkFillMC(${i},'${o}','${fq.blank}')" style="font-family:\'Noto Serif SC\',serif;font-size:17px">${o}</button>`).join('')}
+      </div>
+    </div>`;
+  window._currentFill = fq;
+}
+
+function checkMC(idx, chosen, correct) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const isCorrect = chosen===correct;
+  if (isCorrect) quizScore++;
+  else missedItems.push(window._currentItem);
+
+  document.querySelectorAll('.mc-opt').forEach((btn,i)=>{
+    btn.classList.add('locked');
+    if (window._currentOptions[i]?.cn===correct) btn.classList.add('correct');
+    else if (i===idx&&!isCorrect) btn.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('qz-feedback');
+  fb.style.display='block';
+  fb.className='feedback-bar '+(isCorrect?'correct':'wrong');
+  const ci = window._currentItem;
+  fb.textContent = isCorrect ? '✓ Correct!' : `✗ The answer is: ${ci.cn}${ci.py?' ('+ci.py+')':''} — ${ci.en}`;
+  document.getElementById('qz-next-btn').style.display='inline-flex';
+}
+
+function checkFillMC(idx, chosen, correct) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const isCorrect = chosen===correct;
+  if (isCorrect) quizScore++;
+  else missedItems.push({cn:correct, py:'', en:window._currentFill.sentence, hsk:window._currentFill.hsk, cat:window._currentFill.cat});
+
+  document.querySelectorAll('.mc-opt').forEach((btn,i)=>{
+    btn.classList.add('locked');
+    if (window._currentFill.options[i]===correct) btn.classList.add('correct');
+    else if (i===idx&&!isCorrect) btn.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('qz-feedback');
+  fb.style.display='block';
+  fb.className='feedback-bar '+(isCorrect?'correct':'wrong');
+  fb.textContent = isCorrect ? `✓ Correct! The answer is "${correct}"` : `✗ The answer is "${correct}"`;
+  document.getElementById('qz-next-btn').style.display='inline-flex';
+}
+
+function nextQuestion() {
+  quizIdx++;
+  renderQuestion();
+}
+
+function showResults() {
+  document.getElementById('mock-quiz').style.display='none';
+  document.getElementById('mock-results').style.display='block';
+
+  const total = quizPool.length;
+  const pct = total===0 ? 0 : Math.round((quizScore/total)*100);
+
+  const ring = document.getElementById('res-ring');
+  ring.textContent = pct+'%';
+  ring.className = 'result-score-ring '+(pct>=80?'great':pct>=60?'ok':'poor');
+
+  document.getElementById('res-msg').textContent = pct>=90?'Outstanding — you\'re ready!' : pct>=75?'Great work — keep drilling!' : pct>=60?'Good progress — review the missed words.' : 'Keep going — practice makes perfect.';
+  document.getElementById('res-sub').textContent = `${quizScore} correct out of ${total} · ${pct}%`;
+
+  // save result
+  quizResults.push({date:new Date().toISOString().slice(0,10), score:quizScore, total, pct});
+  saveResults();
+
+  const mEl = document.getElementById('res-missed-section');
+  if (missedItems.length>0) {
+    mEl.innerHTML = `<div class="card-title" style="margin-bottom:10px">Review these ${missedItems.length} word${missedItems.length>1?'s':''}</div>
+      <div class="missed-list">${missedItems.map(w=>`<div class="missed-row">
+        <span class="m-cn">${w.cn||'—'}</span>
+        <span class="m-py">${w.py||''}</span>
+        <span class="m-en">${w.en||''}</span>
+        <span class="badge badge-hsk${w.hsk}">HSK${w.hsk}</span>
+      </div>`).join('')}</div>`;
+  } else {
+    mEl.innerHTML = '<div style="font-size:14px;color:var(--success);font-weight:500">Perfect score — no words to review!</div>';
+  }
+}
+
+function resetMock() {
+  document.getElementById('mock-setup').style.display='block';
+  document.getElementById('mock-quiz').style.display='none';
+  document.getElementById('mock-results').style.display='none';
+  quizIdx=0; quizScore=0; quizAnswered=false; missedItems=[];
+  updateMockSourceNote();
+}
+
+// ── RESULTS PAGE ──
+function renderResultsPage() {
+  const el = document.getElementById('results-content');
+  if (quizResults.length===0) {
+    el.innerHTML='<div class="empty">No quiz results yet — take your first mock test!</div>';
+    return;
+  }
+  const avg = Math.round(quizResults.reduce((a,r)=>a+r.pct,0)/quizResults.length);
+  const best = Math.max(...quizResults.map(r=>r.pct));
+  el.innerHTML = `
+    <div class="stat-grid">
+      <div class="stat-box"><div class="lbl">Quizzes taken</div><div class="val">${quizResults.length}</div></div>
+      <div class="stat-box"><div class="lbl">Average score</div><div class="val">${avg}%</div></div>
+      <div class="stat-box"><div class="lbl">Best score</div><div class="val teal">${best}%</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">History</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        ${quizResults.slice().reverse().map((r,i)=>`
+          <div style="display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid var(--surface-alt);font-size:13px">
+            <span style="color:var(--ink-muted);min-width:80px">${r.date}</span>
+            <div style="flex:1;height:6px;background:var(--border);border-radius:3px"><div style="width:${r.pct}%;height:6px;border-radius:3px;background:${r.pct>=80?'var(--teal)':r.pct>=60?'var(--gold)':'var(--danger)'}"></div></div>
+            <span style="font-weight:600;min-width:40px;text-align:right">${r.pct}%</span>
+            <span style="color:var(--ink-muted)">${r.score}/${r.total}</span>
+          </div>`).join('')}
+      </div>
+      <div style="margin-top:10px"><button class="danger" onclick="clearResults()">Clear history</button></div>
+    </div>`;
+}
+
+function clearResults() {
+  if (!confirm('Clear all quiz history?')) return;
+  quizResults=[];
+  saveResults();
+  renderResultsPage();
+  updateDashboard();
+}
+
+// ── INIT ──
+loadState();
+updateCountdown();
+updateDashboard();
+renderCatSelector();
+updateMockSourceNote();
+</script>
+</body>
+</html>
